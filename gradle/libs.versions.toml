@@ -25,7 +25,7 @@ androidx-test-core = "1.7.0"
 turbine = "1.2.1"
 zxing-embedded = "4.3.0"
 ktlint-gradle = "14.2.0"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
