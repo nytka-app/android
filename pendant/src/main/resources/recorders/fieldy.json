@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "fieldy",
+  "name": "Fieldy",
+  "source": "BasedHardware/omi at b247bd490ce1e7fb3bc878feeea9c145bc63c1e9, fieldy.dart, per-file commit 290db6c9",
+  "sourceDate": "2026-08-20",
+  "verifiedOnHardware": false,
+  "discovery": { "serviceUuid": "4fafc201-1fb5-459e-8fcc-c5c9c331914b" },
+  "audio": {
+    "characteristic": "82a48422-3ca9-4156-ae67-4170f58666e0",
+    "codec": { "id": 21 },
+    "frames": { "kind": "fixed", "length": 40 },
+    "join": "none"
+  },
+  "battery": { "characteristic": "00002a19-0000-1000-8000-00805f9b34fb" },
+  "storage": "none"
+}

@@ -59,6 +59,31 @@ class RecorderChoiceA11yTest {
     }
 
     @Test
+    fun `every recorder in the catalog is offered, bundled profiles included`() {
+        show()
+        listOf("Omi", "Limitless", "OmiGlass", "Fieldy", "Plaud NotePin").forEach {
+            compose.onNodeWithText(it).assertExists()
+        }
+    }
+
+    @Test
+    fun `picking a bundled profile shows its source and date and that it is not verified`() {
+        show()
+        val fieldy = RecorderModel.of("fieldy")
+        compose.onNodeWithText(fieldy.displayName).performClick()
+        assertEquals(fieldy, selected)
+        compose.onNode(hasText("Source: ${fieldy.source}, read ${fieldy.sourceDate}")).assertExists()
+        compose.onNode(unverified).assertExists()
+    }
+
+    @Test
+    fun `a verified recorder shows its source and no warning`() {
+        show()
+        compose.onNode(hasText("Source: ${RecorderModel.Omi.source}")).assertExists()
+        compose.onAllNodes(unverified).assertCountEquals(0)
+    }
+
+    @Test
     fun `each choice is a radio button`() {
         show()
         RecorderModel.entries.forEach {

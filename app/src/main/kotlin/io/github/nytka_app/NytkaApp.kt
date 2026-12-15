@@ -6,6 +6,7 @@ import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import io.github.nytka_app.alerts.Notifier
 import io.github.nytka_app.briefs.BriefWorker
+import io.github.nytka_app.capture.ProfileStore
 import io.github.nytka_app.capture.UploadDrainWorker
 import io.github.nytka_app.core.settings.SettingsSource
 import io.github.nytka_app.quiet.QuietDayWorker
@@ -34,6 +35,7 @@ class NytkaApp :
     override fun onCreate() {
         super.onCreate()
         Notifier.createChannels(this)
+        ProfileStore(this).load()
         UploadDrainWorker.schedule(this)
         QuietDayWorker.schedule(this)
         phoneTranscription.start()

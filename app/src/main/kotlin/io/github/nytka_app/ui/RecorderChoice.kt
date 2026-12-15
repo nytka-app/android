@@ -20,16 +20,18 @@ import io.github.nytka_app.R
 import io.github.nytka_app.pendant.RecorderModel
 
 /**
- * Which recorder to pair. [selected] starts as Omi and only the user changes it; Limitless says it has
- * not been verified on real hardware once it is picked, not before.
+ * Which recorder to pair, from [models] (the whole catalog: built-in drivers, bundled profiles and imported ones).
+ * [selected] starts as Omi and only the user changes it. Once a recorder is picked, the chooser says where its
+ * protocol comes from and when that was read, and, if nobody has run it on the real recorder, that it is not verified.
  */
 @Composable
 fun RecorderChoice(
     selected: RecorderModel,
     onSelect: (RecorderModel) -> Unit,
+    models: List<RecorderModel> = RecorderModel.entries,
 ) {
     Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        RecorderModel.entries.forEach { model ->
+        models.forEach { model ->
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -42,13 +44,23 @@ fun RecorderChoice(
                 Text(model.displayName, style = MaterialTheme.typography.bodyLarge)
             }
         }
-        if (selected == RecorderModel.Limitless) {
-            Text(stringResource(R.string.limitless_unverified), style = MaterialTheme.typography.titleSmall)
+        Text(
+            sourceLine(selected),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (!selected.verifiedOnHardware) {
+            Text(stringResource(R.string.recorder_unverified), style = MaterialTheme.typography.titleSmall)
             Text(
-                stringResource(R.string.limitless_unverified_explanation),
+                stringResource(R.string.recorder_unverified_explanation),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
 }
+
+@Composable
+private fun sourceLine(model: RecorderModel): String =
+    model.sourceDate?.let { stringResource(R.string.recorder_source_dated, model.source, it) }
+        ?: stringResource(R.string.recorder_source, model.source)

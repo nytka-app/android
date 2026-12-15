@@ -39,6 +39,7 @@ import io.github.nytka_app.firmware.FirmwareNotice
 import io.github.nytka_app.pendant.PendantConnection
 import io.github.nytka_app.pendant.RecorderModel
 import io.github.nytka_app.ui.BatteryMeter
+import io.github.nytka_app.ui.ImportProfileButton
 import io.github.nytka_app.ui.LocalNetworkHint
 import io.github.nytka_app.ui.LocalNetworkPrompt
 import io.github.nytka_app.ui.PairButton
@@ -286,7 +287,12 @@ private fun PendantBlock(
         pairError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         if (state.pendantAddress == null) {
             var recorder by rememberSaveable { mutableStateOf(RecorderModel.of(null).id) }
-            RecorderChoice(RecorderModel.of(recorder), onSelect = { recorder = it.id })
+            var catalog by remember { mutableStateOf(RecorderModel.entries) }
+            RecorderChoice(RecorderModel.of(recorder), onSelect = { recorder = it.id }, models = catalog)
+            ImportProfileButton { refused ->
+                catalog = RecorderModel.entries
+                refused?.let(onPairError)
+            }
             PairButton(
                 model = RecorderModel.of(recorder),
                 label = stringResource(R.string.pair_pendant),

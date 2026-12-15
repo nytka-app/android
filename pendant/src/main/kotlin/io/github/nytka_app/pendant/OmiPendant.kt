@@ -75,7 +75,7 @@ class OmiPendant(
     private val omiSettings = OmiSettings(GattLink(), ::warn)
     override val settings: PendantSettings = omiSettings
 
-    private val assembler = FrameAssembler(now)
+    private val assembler = FrameAssembler(now = now)
     private val operations = Mutex()
 
     /** Serialises open, close, connect and disconnect: the retry runs on the scope, disconnect on the caller. */

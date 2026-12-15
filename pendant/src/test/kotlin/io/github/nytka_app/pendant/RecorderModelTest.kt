@@ -34,4 +34,39 @@ class RecorderModelTest {
         assertEquals(false, capabilities.haptic)
         assertEquals(true, capabilities.audioSwitch)
     }
+
+    @Test
+    fun `the catalog lists Omi, Limitless and then the bundled profiles that are models`() {
+        assertEquals(
+            listOf("omi", "limitless", "omi-glass", "fieldy", "plaud-notepin"),
+            RecorderModel.entries.map { it.id },
+        )
+    }
+
+    @Test
+    fun `a model made from a profile carries its source, date and verified flag`() {
+        val fieldy = RecorderModel.of("fieldy")
+
+        assertEquals("Fieldy", fieldy.displayName)
+        assertEquals(false, fieldy.verifiedOnHardware)
+        assertEquals("2026-08-20", fieldy.sourceDate)
+        assertEquals(StorageKind.None, fieldy.capabilities.storage)
+        assertEquals(fieldy.profile?.serviceUuid, fieldy.serviceUuid)
+    }
+
+    @Test
+    fun `an imported profile joins the catalog and cannot take a taken id`() {
+        val imported = (RecorderProfiles.parse(ProfileFixtures.full) as ProfileResult.Valid).profile
+        val clash = imported.copy(id = "fieldy")
+        try {
+            RecorderModel.install(listOf(imported, clash))
+
+            assertEquals("test-band", RecorderModel.entries.last().id)
+            assertEquals(1, RecorderModel.entries.count { it.id == "fieldy" })
+            assertEquals(RecorderProfiles.taken("fieldy"), RecorderModel.refusalFor(clash))
+        } finally {
+            RecorderModel.install(emptyList())
+        }
+        assertEquals(RecorderModel.Omi, RecorderModel.of("test-band"))
+    }
 }

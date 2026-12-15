@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "plaud-notepin",
+  "name": "Plaud NotePin",
+  "source": "BasedHardware/omi at b247bd490ce1e7fb3bc878feeea9c145bc63c1e9, plaud.dart, per-file commit af9dab9a",
+  "sourceDate": "2026-12-14",
+  "verifiedOnHardware": false,
+  "discovery": { "serviceUuid": "00001910-0000-1000-8000-00805f9b34fb" },
+  "audio": {
+    "characteristic": "00002bb0-0000-1000-8000-00805f9b34fb",
+    "codec": { "id": 21 },
+    "frames": { "kind": "fixed", "length": 80, "carry": true },
+    "join": "pair-10ms"
+  },
+  "storage": "none",
+  "session": "plaud",
+  "commands": { "characteristic": "00002bb1-0000-1000-8000-00805f9b34fb" }
+}

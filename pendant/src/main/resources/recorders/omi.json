@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "omi",
+  "name": "Omi",
+  "source": "BasedHardware/omi at b247bd490ce1e7fb3bc878feeea9c145bc63c1e9 (omi.dart, the live path), firmware at 2e34261 (transport.c); the driver in OmiPendant.kt is the code that runs",
+  "sourceDate": "2026-12-15",
+  "verifiedOnHardware": true,
+  "discovery": { "serviceUuid": "19b10000-e8f2-537e-4f6c-d104768a1214" },
+  "audio": {
+    "characteristic": "19b10001-e8f2-537e-4f6c-d104768a1214",
+    "codec": { "id": 21, "characteristic": "19b10002-e8f2-537e-4f6c-d104768a1214" },
+    "frames": { "kind": "fragmented", "counterBytes": 2, "fragmentBytes": 1, "endian": "little" },
+    "join": "none"
+  },
+  "battery": { "characteristic": "00002a19-0000-1000-8000-00805f9b34fb" },
+  "button": {
+    "characteristic": "23ba7925-0000-1000-7450-346eac492e92",
+    "codeBytes": 4,
+    "events": { "1": "single-tap", "2": "double-tap", "5": "release" }
+  },
+  "driver": "omi"
+}
