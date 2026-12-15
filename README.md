@@ -11,7 +11,9 @@
 > An Android app for wearable AI recorders (the Omi pendant today) that sends their audio to your own Nytka server instead of the maker's cloud, and shows what the server makes of it.
 
 <!-- readme:status:start -->
-**Active**. I work on it this month.
+**Active, pre-1.0.** Latest release [v0.26.6](https://github.com/nytka-app/android/releases/latest) (2026-12-15). Supported
+recorder: the Omi pendant; the Limitless Pendant is pairable and not verified on real hardware
+([table](#recorders)).
 <!-- readme:status:end -->
 
 ```mermaid
@@ -25,12 +27,29 @@ flowchart LR
 
 ## Why
 
-Omi's official app sends every recording to Omi's cloud, with Omi's models and a free tier of 300 minutes and 30
-questions a month. This app keeps that path on your side: it holds the recorder over Bluetooth, queues the audio on
-the phone and uploads it to a [Nytka server](https://github.com/nytka-app/server) you run, which transcribes it with
-the models you choose and has no quota. It is for someone who wears an Omi pendant and wants transcripts, summaries,
-tasks and search without handing the audio to a third party. [How Nytka compares](docs/explanation/comparison.md)
-has the side-by-side.
+A wearable recorder is only as private as the app that reads it. The official Omi app sends the audio to the maker's
+cloud, to be transcribed and summarised with the maker's models; running Omi's own backend instead takes a Google Cloud
+project with Firebase, Redis, Pinecone and an OpenAI key
+([its setup guide](https://github.com/BasedHardware/omi/blob/main/backend/README.md), read 2026-12-15). Nytka is the
+other path: this app is the phone half, [the Nytka server](https://github.com/nytka-app/server) is the other half, and
+you run it, with the transcription and language models you choose and no quota of Nytka's.
+[How Nytka compares](docs/explanation/comparison.md) has a side-by-side with Omi and the other open-source projects,
+every cell linked to its source and dated.
+
+**Who uses it for which job**
+
+| You are | The job | What Nytka gives you |
+|---|---|---|
+| An Omi pendant owner who keeps a home server | Keep every recording on a machine you run | Audio goes only to your server; no account, analytics or ads in the app |
+| Someone who loses audio when the phone is out of range | Not lose what was said while away | The pendant's own stored audio is copied when the phone is back, with the times it was said |
+| Someone who wants search over what was said | Find a decision, a promise, a name | Conversations with titles, summaries, tasks and memories, full-text search, and Ask with numbered sources |
+| A Limitless Pendant owner whose maker's app is winding down | Keep using the pendant | A driver exists but is **not verified on real hardware**; be its first tester ([recorders](#recorders)) |
+
+## Screenshots
+
+None yet. This repository has no screenshot tooling, and a picture of a mock-up would claim more than the app has
+shown. The gap is tracked in [F-Droid, IzzyOnDroid, Obtainium](docs/fdroid/README.md); pictures
+will be taken from the fake pendant, never from real voices.
 
 ## What it does
 
@@ -83,10 +102,11 @@ Not here: iOS, raw audio export, firmware updates (the official Omi app does tho
 
 ## Recorders
 
-| Recorder | Status | Live audio | Stored audio while the phone is away | Mute | Bookmark | Settings |
-|---|---|---|---|---|---|---|
-| Omi pendant (firmware 3.0.x) | **Supported**, in daily use | yes | yes, from firmware 3.0.20 | double tap | single tap | LED, microphone gain |
-| Limitless Pendant | Pairable, still **not verified on real hardware** | yes | yes, copied from its flash and freed only after the server accepted it | double press | not available | LED |
+| Recorder | Verified on real hardware | Status | Live audio | Stored audio while the phone is away | Mute | Bookmark | Settings |
+|---|---|---|---|---|---|---|---|
+| Omi pendant (firmware 3.0.x) | **Yes** | **Supported** | yes | yes, from firmware 3.0.20 | double tap | single tap | LED, microphone gain |
+| Limitless Pendant | **No**, only against a stand-in | Pairable, still **not verified on real hardware** | yes | yes, copied from its flash and freed only after the server accepted it | double press | not available | LED |
+| Plaud NotePin, Fieldy, Friend, Bee | No | Not supported, no driver | | | | | |
 
 Any other recorder has no driver. A recorder that cannot hand over stored audio loses what is said while the phone is
 away. Pairing, what to uninstall first and what each model can do: [Recorders](docs/devices.md).
@@ -127,7 +147,9 @@ services, so it runs on a phone without them. Each release has one file, `nytka-
 project's key.
 
 - **Obtainium** installs it and offers every new release: tap **Add app**, paste
-  `https://github.com/nytka-app/android` and tap **Add**. [Details](docs/tutorial.md#install-with-obtainium).
+  `https://github.com/nytka-app/android` and tap **Add**, or open
+  [`obtainium://add/https://github.com/nytka-app/android`](obtainium://add/https://github.com/nytka-app/android) on the
+  phone. [Details](docs/tutorial.md#install-with-obtainium).
 - **IzzyOnDroid** reads the same APK from Releases. Nytka is not listed there yet; the
   [request](docs/fdroid/izzyondroid-request.md) is drafted and not sent.
 - **F-Droid** builds apps from source. Nytka is not on F-Droid yet; the [draft](docs/fdroid/README.md) is not sent.
@@ -163,10 +185,10 @@ TalkBack, and the other screens (Over time and the rest) are not covered yet. Wh
 
 | | Value | Source |
 |---|---|---|
-| Unit tests | 1,617 `@Test` methods | `grep -rho '@Test' --include='*.kt'` over the `src/test` folders of `core`, `pendant` and `app`, commit `125c222` (2026-12-15) |
-| App code | 42,551 lines of Kotlin | `src/main` of all modules, same commit |
-| Releases | 35 tags, from v0.1.0 on 2026-09-29 to v0.26.6 | `git tag` |
-| Release APK | 42.6 MB (42,570,779 bytes) | `nytka-0.26.6.apk` on [Releases](https://github.com/nytka-app/android/releases/tag/v0.26.6) |
+| Unit tests | 1,617 `@Test` methods | `grep -rho '@Test' --include='*.kt'` over the `src/test` folders of `core`, `pendant` and `app`, commit `125c222` |
+| App code | 42,790 lines of Kotlin | `src/main`, `src/oss` and `src/play` of all modules, same commit |
+| Releases | 35 tags, from v0.1.0 on 2026-09-29 to v0.26.6 | `git tag`, [Releases](https://github.com/nytka-app/android/releases) |
+| Recorders verified on real hardware | 1 of 2 with a driver | [table](#recorders) |
 
 ## Docs
 

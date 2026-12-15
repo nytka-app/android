@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# The docs checks CI runs; the gradle check is separate (see CLAUDE.md, Commands).
+set -euo pipefail
+exec python3 "$(dirname "$0")/check-docs.py"

@@ -36,7 +36,7 @@ JDK 21 and the Android SDK with platform 37. The released APK is the `oss` flavo
 (`.github/workflows/release.yml`) and attached to the release as `nytka-<version>.apk`.
 
 **AI tools usage**
-- Assistance Level: the owner chooses. History shows 149 of 168 commits on `main` co-authored by Claude Code, which fits "Dominant" or "Substantial" more than "Moderate"; do not pick a lower level than the history supports.
+- Assistance Level: the owner chooses. History shows 129 of 199 commits on `main` co-authored by Claude Code, which fits "Dominant" or "Substantial" more than "Moderate"; do not pick a lower level than the history supports.
 - Tool(s): Claude Code (Anthropic).
 - What did the tools help with: write the owner's value here (design, code, tests, documentation) and how much the owner reviewed.
 - Accountability checkboxes: tick only what is true.

@@ -6,9 +6,11 @@ Nytka is the phone half of a self-hosted replacement for Omi's cloud. It takes t
 • Shows conversations by day with titles, summaries, tasks and a transcript with speaker names, plus memories, bookmarks, full-text search and an Ask tab that answers from your history with numbered sources.
 • Plays back the audio your server kept, edits the server's settings, tokens and webhooks, and sets the pendant's LED brightness and microphone gain.
 • Mute switch and mute schedule: audio the pendant recorded while you were muted is dropped, not uploaded.
+• Optional, off by default: record with the phone's own microphone on days without the pendant, and show Today, Timeline and Over time from a server that supports them.
 
 <b>What you need</b>
 • An Omi pendant on consumer firmware 3.0.x.
+• A Limitless Pendant can be paired too, but that driver has not been verified on real hardware.
 • A Nytka server that the phone can reach over HTTPS, with an admin token. The server is free software too: https://github.com/nytka-app/server explains how to set it up with Docker Compose.
 • Android 12 or later.
 
