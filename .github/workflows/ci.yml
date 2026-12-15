@@ -31,6 +31,15 @@ jobs:
       - name: The oss APK has no Google services
         run: python3 scripts/check-oss-apk.py app/build/outputs/apk/oss/debug/app-oss-debug.apk
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Local links and headings, the comparison table's sources and dates, no personal lead, store text limits.
+      - run: scripts/check
+
   secrets:
     runs-on: ubuntu-latest
     permissions:

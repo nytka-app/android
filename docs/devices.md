@@ -3,7 +3,7 @@
 Which wearable recorders Nytka for Android works with, what each can do, and what you do to use it. Back to the
 [README](../README.md). The plan behind this page is [the multi-device spec](specs/multi-device.md).
 
-Today one recorder is supported: the Omi pendant. A second, the Limitless Pendant, has a driver that has **not
+Today one recorder is supported and verified on real hardware: the Omi pendant. A second, the Limitless Pendant, has a driver that has **not
 been verified on real hardware**: it ran only against a stand-in (`FakeLimitless`). The pairing screen offers it as a
 choice, so a first tester can try it. Nothing here claims it works.
 

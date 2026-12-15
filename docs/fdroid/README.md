@@ -1,7 +1,7 @@
 # F-Droid, IzzyOnDroid and Obtainium
 
 Where Nytka can be installed from besides a downloaded APK, and what each channel needs. Nothing here is
-submitted. Checked against each channel's own documentation on 2026-11-03; their rules change, so
+submitted. Checked against each channel's own documentation on 2026-11-03 (versions and sizes refreshed to v0.26.6 on 2026-12-15); their rules change, so
 re-read the linked page before submitting. Store text and changelogs live in
 `fastlane/metadata/android/` (`en-US` and `uk`). Back to the [README](../../README.md).
 
@@ -19,7 +19,7 @@ rejected, and so are apps that integrate with LLM services. Using an LLM for res
 when its output is not in the app's code. The request form asks how much AI tooling was used, and the
 policy says "any lack of transparency discovered by us can lead to the project being degraded to rejected state".
 
-Nytka does not fit: 149 of the 168 commits on `main` carry a `Co-Authored-By: Claude` trailer, and
+Nytka does not fit: 129 of the 199 commits on `main` (`git log --grep="co-authored-by: claude" -i`, 2026-12-15) carry a `Co-Authored-By: Claude` trailer, and
 the server it talks to writes summaries with a language model. Answer the form truthfully; expect a rejection.
 **F-Droid has no such rule today**: its [inclusion policy](https://f-droid.org/docs/Inclusion_Policy/) does not
 mention generative AI, and a proposed interim policy ([fdroid/admin#699](https://gitlab.com/fdroid/admin/-/work_items/699))
@@ -85,7 +85,7 @@ Open items before step 2:
 - **No screenshots.** The guide asks for phone screenshots in `fastlane/metadata/android/en-US/images/phoneScreenshots/`
   and an icon; the repository has neither as fastlane files. Use the fake pendant, never real voices
   (CLAUDE.md invariant 8).
-- **Changelogs stop at 0.17.0** (`changelogs/1700.txt`); versions after it show no changelog in a store.
+- **Changelogs have gaps.** The store files are `1000`, `1100`, `1200`, `1300`, `1700` and `2606` (the latest release); a version without its file shows no changelog in a store.
 - **versionCode is computed**, so `fdroid checkupdates` cannot read it; each release needs a hand-written
   `Builds` entry. Making `versionCode` a literal that release-please also updates would allow `AutoUpdateMode: Version`.
 - **JitPack.** `settings.gradle.kts` lists JitPack (only for sherpa-onnx, which `oss` does not use). The F-Droid

@@ -30,6 +30,7 @@ Robolectric, MockWebServer, Turbine · ktlint, detekt.
 python3 scripts/check-oss-apk.py app/build/outputs/apk/oss/debug/app-oss-debug.apk   # the oss APK has no Google services
 lefthook install                                     # commit hooks: agent-checks, denylist, betterleaks, zizmor
 agent-checks check --staged                          # what the hook runs on a diff; `agent-checks rules` lists the rules
+scripts/check                                        # docs links, comparison sources, store text limits (CI job `docs`)
 ./gradlew installOssDebug && adb logcat | grep -iE "nytka|AndroidRuntime"
 ```
 
@@ -132,6 +133,7 @@ or flash firmware.
   MIT code keeps its notice. A recorder is documented as in progress in `docs/devices.md` until its driver has run
   on the real recorder.
 - A change a user can see gets its README section changed in the same PR.
+- README and docs lead with the mechanism, never the maintainer's story (no "I" before "What it does", no user count). Every cell of `docs/explanation/comparison.md` carries a source link and a date; re-read the sources before changing a cell. Screenshots come from the fake pendant, never real voices; until they exist the README says so.
 - Conventional commits; release-please turns them into releases and bumps `appVersion` in
   `app/build.gradle.kts`. Every commit uses a GitHub noreply address; the `.githooks` hooks and
   `.private-terms` stay on.
