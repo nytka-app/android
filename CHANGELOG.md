@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.26.7](https://github.com/nytka-app/android/compare/v0.26.6...v0.26.7) (2026-12-15)
+
+
+### Features
+
+* declarative recorder profiles, with OmiGlass, Fieldy and Plaud NotePin ([#240](https://github.com/nytka-app/android/issues/240)) ([#214](https://github.com/nytka-app/android/issues/214)) ([42797d0](https://github.com/nytka-app/android/commit/42797d0bbdcd4a4facef31741050ece271db95d0))
+
+
+### Bug Fixes
+
+* **docs:** shop window and install path for 1.0 ([#212](https://github.com/nytka-app/android/issues/212)) ([a9c11d1](https://github.com/nytka-app/android/commit/a9c11d168f9a11d393ff2065d07649727d2bc917))
+
 ## [0.26.6](https://github.com/nytka-app/android/compare/v0.26.5...v0.26.6) (2026-12-13)
 
 
