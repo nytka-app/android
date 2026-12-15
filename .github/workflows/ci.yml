@@ -1,6 +1,9 @@
 name: ci
 
 on:
+  # A release PR changes only the changelog, the manifest and the version string, and release.yml builds and checks the
+  # tagged release, so `build` skips on release-please's own branch. The workflow still runs, because the ruleset
+  # requires `build` and `secrets` to report; a skipped job counts as passed.
   pull_request:
   push:
     branches: [main]
@@ -10,6 +13,8 @@ permissions:
 
 jobs:
   build:
+    # The author test keeps a fork's branch with that name from skipping the build.
+    if: ${{ !(startsWith(github.head_ref, 'release-please--') && github.event.pull_request.user.login == 'github-actions[bot]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

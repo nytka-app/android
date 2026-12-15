@@ -9,7 +9,7 @@ re-read the linked page before submitting. Store text and changelogs live in
 |---|---|---|---|
 | Obtainium | GitHub Releases, `nytka-<version>.apk` | works today, nothing to submit | none |
 | F-Droid | built from this repository | draft in [`io.github.nytka_app.yml`](io.github.nytka_app.yml), never built with fdroidserver | unknown build, screenshots (below) |
-| IzzyOnDroid | GitHub Releases, `nytka-<version>.apk` | request text in [`izzyondroid-request.md`](izzyondroid-request.md) | its AI policy (below); the 42.5 MB APK is over its 30 MB rule of thumb |
+| IzzyOnDroid | GitHub Releases, `nytka-<version>.apk` | request text in [`izzyondroid-request.md`](izzyondroid-request.md) | its AI policy (below); the 42.6 MB APK is over its 30 MB rule of thumb |
 
 ## Read this first: IzzyOnDroid's AI policy
 
@@ -33,7 +33,7 @@ in the README ("Install") and in [Get started](../tutorial.md#install-with-obtai
 
 - Obtainium's GitHub source reads the release list of `https://github.com/nytka-app/android` and downloads the
   attached APK; with one APK per release it needs no APK filter.
-- It compares Android's version (`0.26.3`) with the release tag (`v0.26.3`). It strips a leading `v`, so
+- It compares Android's version (`0.26.6`) with the release tag (`v0.26.6`). It strips a leading `v`, so
   updates are detected. Keep the tag format `v<major>.<minor>.<patch>` that release-please writes.
 - Silent background updates need Obtainium to have done the install itself, Android 12 or later (Nytka needs it
   anyway) and a recent target SDK (Nytka's is 37).
@@ -109,15 +109,15 @@ workflow's Temurin 21, and dependency resolution; F-Droid asks for a build from 
 To test (needs JDK 21 and the Android SDK, or the F-Droid build container):
 
 ```bash
-git checkout v0.26.3
+git checkout v0.26.6
 ./gradlew assembleOssRelease          # no keystore variables set: the APK is unsigned
-gh release download v0.26.3 -R nytka-app/android -p 'nytka-0.26.3.apk'
+gh release download v0.26.6 -R nytka-app/android -p 'nytka-0.26.6.apk'
 # compare, ignoring the signature block (diffoscope shows what differs)
-diffoscope app/build/outputs/apk/oss/release/app-oss-release-unsigned.apk nytka-0.26.3.apk
+diffoscope app/build/outputs/apk/oss/release/app-oss-release-unsigned.apk nytka-0.26.6.apk
 ```
 
 If only the signature differs, uncomment the two lines in the draft and fill in the certificate fingerprint
-(`apksigner verify --print-certs nytka-0.26.3.apk`, lower case, no colons). `fdroid update` leaves out APKs
+(`apksigner verify --print-certs nytka-0.26.6.apk`, lower case, no colons). `fdroid update` leaves out APKs
 signed by any other key, and APKs that need several signers are not supported.
 
 ## IzzyOnDroid
@@ -125,7 +125,7 @@ signed by any other key, and APKs that need several signers are not supported.
 Needs no build: it reads the signed APK from GitHub Releases (`nytka-<version>.apk`, one per tagged release)
 and the same fastlane folder. The release workflow already meets its APK rules: signed with a release key, not
 debuggable. One rule it does not meet: the policy reserves about 30 MB per app as a rule of thumb ("exceptions
-are being made for some larger apps"), and `nytka-0.26.3.apk` is 42.5 MB (42,503,923 bytes). Say so in the
+are being made for some larger apps"), and `nytka-0.26.6.apk` is 42.6 MB (42,570,779 bytes). Say so in the
 request and offer a per-ABI split if they ask; the policy names that as the remedy. Request inclusion with an issue in
 https://codeberg.org/IzzyOnDroid/repodata (the older GitLab tracker is archived), using the template
 "App Inclusion Request". The text for each field is in [`izzyondroid-request.md`](izzyondroid-request.md).
@@ -137,7 +137,7 @@ private-network switch is on (CLAUDE.md invariant 5); say so in the request.
 ## Per release
 
 Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (at most 500 bytes; versionCode is
-`major*10000 + minor*100 + patch`, so 0.26.3 is 2603) in the PR a release should show text for, before
+`major*10000 + minor*100 + patch`, so 0.26.6 is 2606) in the PR a release should show text for, before
 release-please merges, or the store shows no changelog for that version. These stay hand-written:
 release-please's `CHANGELOG.md` is built from commit titles, too technical and too long for a store page.
 For F-Droid also add a `Builds` entry to its metadata file (`versionName`, `versionCode`, `commit`,
