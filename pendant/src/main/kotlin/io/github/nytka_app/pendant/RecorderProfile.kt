@@ -93,7 +93,12 @@ data class RecorderProfile(
     fun capabilities() =
         Capabilities(
             storage = StorageKind.None,
-            buttons = button?.events?.values?.toSet().orEmpty(),
+            buttons =
+                button
+                    ?.events
+                    ?.values
+                    ?.toSet()
+                    .orEmpty(),
             haptic = false,
             audioSwitch = false,
             settings = SettingsSupport(),
