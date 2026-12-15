@@ -18,6 +18,7 @@ they work.
 | OmiGlass | **Pairable, not verified on real hardware.** A profile (`omi-glass`) | No: lost while the phone is away | Not read | No | No | None | No |
 | Fieldy | **Pairable, not verified on real hardware.** A profile (`fieldy`) | No: lost while the phone is away | Not read | No | No | None | No |
 | Plaud NotePin | **Pairable, not verified on real hardware.** A profile (`plaud-notepin`) plus a small bundled session | No: lost while the phone is away | Not read | No | No | None | No |
+| This phone's microphone | **Works with no pendant.** Switch it on in the Device screen; audio is uploaded like the pendant's. Not measured for battery | No pendant, so no stored audio | None | No | The switch itself | None | No |
 | Friend, Bee | Not supported, no driver | | | | | | |
 
 The Omi row is the `Capabilities` of `OmiDriver` (`pendant/.../OmiDriver.kt`). The Limitless row is the
@@ -130,7 +131,14 @@ data only; `session`, `commands` and `driver` are refused. Profiles are kept in 
 
 Friend and Bee are in the [spec's survey](specs/multi-device.md#the-recorders) only. Neither has a driver or a profile.
 Bee stays out: its audio is encrypted. Friend would be live-only, so with it **audio said while the phone is away is
-lost**.
+lost**. The server side is ready for Friend: it decodes LC3 (chunk codec 40) and lists it in `codecs` in `/api/v1/info`
+when its native library is present; the app has no Friend recorder yet.
+
+## Without an app
+
+A browser can record too: the server serves a recorder page at `/record/` (see the server's README). It is for
+desktops and iPhones, which this app does not run on. Transcribing on the phone and sending only text
+(`POST /api/v1/segments`, already accepted by the server) is not built in the app: the phone microphone above sends audio.
 
 ## How the app tells recorders apart
 
