@@ -309,7 +309,7 @@ class ProfilePendant(
     ) {
         when (uuid) {
             profile.audioCharacteristic -> onAudio(value)
-            profile.button?.characteristic -> profile.button?.event(value)?.let { mutableButtons.tryEmit(it) }
+            profile.button?.characteristic -> profile.button.event(value)?.let { mutableButtons.tryEmit(it) }
             profile.battery -> mutableBattery.value = OmiParsing.battery(value)
         }
     }

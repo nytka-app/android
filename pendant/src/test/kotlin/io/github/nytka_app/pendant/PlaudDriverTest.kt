@@ -14,8 +14,7 @@ class PlaudDriverTest {
     private val plaud = FakePlaud()
     private val session = PlaudSession(plaud).also { s -> plaud.listener = { s.onNotification(it) } }
 
-    private fun profile(): RecorderProfile =
-        BundledProfiles.load().profiles.single { it.id == "plaud-notepin" }
+    private fun profile(): RecorderProfile = BundledProfiles.load().profiles.single { it.id == "plaud-notepin" }
 
     @Test
     fun `PlaudDriver setup runs the commands in order and the recorder starts streaming`() =
