@@ -25,10 +25,12 @@ flowchart LR
 
 ## Why
 
-The Omi pendant records all day, and its official app sends that audio to Omi's cloud, with Omi's models and a
-free tier of 300 minutes and 30 questions a month. I wanted the recordings of my life on a server I run, with the
-transcription and language models I choose and no quota. [Nytka](https://github.com/nytka-app/server) is that
-server; this app is its phone half. [How Nytka compares](docs/explanation/comparison.md) has the side-by-side.
+Omi's official app sends every recording to Omi's cloud, with Omi's models and a free tier of 300 minutes and 30
+questions a month. This app keeps that path on your side: it holds the recorder over Bluetooth, queues the audio on
+the phone and uploads it to a [Nytka server](https://github.com/nytka-app/server) you run, which transcribes it with
+the models you choose and has no quota. It is for someone who wears an Omi pendant and wants transcripts, summaries,
+tasks and search without handing the audio to a third party. [How Nytka compares](docs/explanation/comparison.md)
+has the side-by-side.
 
 ## What it does
 
@@ -161,10 +163,10 @@ TalkBack, and the other screens (Over time and the rest) are not covered yet. Wh
 
 | | Value | Source |
 |---|---|---|
-| Unit tests | 1,558 `@Test` methods | `grep -rho '@Test' --include='*.kt'` over the `src/test` folders of `core`, `pendant` and `app`, commit `7e52e9f` |
-| App code | 42,429 lines of Kotlin | `src/main` of all modules, same commit |
-| Releases | 32 tags, from v0.1.0 on 2026-09-29 to v0.26.3 | `git tag` |
-| Users | 1, me | counted |
+| Unit tests | 1,617 `@Test` methods | `grep -rho '@Test' --include='*.kt'` over the `src/test` folders of `core`, `pendant` and `app`, commit `125c222` (2026-12-15) |
+| App code | 42,551 lines of Kotlin | `src/main` of all modules, same commit |
+| Releases | 35 tags, from v0.1.0 on 2026-09-29 to v0.26.6 | `git tag` |
+| Release APK | 42.6 MB (42,570,779 bytes) | `nytka-0.26.6.apk` on [Releases](https://github.com/nytka-app/android/releases/tag/v0.26.6) |
 
 ## Docs
 

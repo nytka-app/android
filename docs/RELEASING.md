@@ -18,3 +18,10 @@ git commit --allow-empty -m "chore: release 0.<N+1>.0" -m "Release-As: 0.<N+1>.0
 
 Replace `<N+1>` with the next minor: after `0.26.x` that is `Release-As: 0.27.0`. Never edit
 `.release-please-manifest.json` or a version string by hand.
+
+## 1.0
+
+The `1.0.0` line is cut with the same `Release-As` footer (`Release-As: 1.0.0`), by hand and only once the
+owner's 1.0 gates are met; no automation cuts it. Until then `bump-minor-pre-major` and
+`bump-patch-for-minor-pre-major` stay as they are. After 1.0.0 release-please follows plain semver: `feat:` bumps the
+minor, `fix:` the patch, a breaking change the major, and those two settings stop applying.

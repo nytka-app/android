@@ -27,6 +27,9 @@ Robolectric, MockWebServer, Turbine · ktlint, detekt.
 ./gradlew :pendant:testDebugUnitTest
 ./gradlew :app:testOssDebugUnitTest --tests '*CaptureControllerTest'
 ./gradlew ktlintFormat                               # before every commit
+python3 scripts/check-oss-apk.py app/build/outputs/apk/oss/debug/app-oss-debug.apk   # the oss APK has no Google services
+lefthook install                                     # commit hooks: agent-checks, denylist, betterleaks, zizmor
+agent-checks check --staged                          # what the hook runs on a diff; `agent-checks rules` lists the rules
 ./gradlew installOssDebug && adb logcat | grep -iE "nytka|AndroidRuntime"
 ```
 
@@ -141,4 +144,6 @@ This repo lands directly through the landing service (`ws ship`, `land = true` i
 - A landing fires the same push workflows a merge did: `ci` and `release` (release-please: a `feat:` or `fix:` opens or updates the release PR; merging that PR cuts the release and the APKs). A `docs:` or `chore:` landing releases nothing.
 - Landed commits carry the `wheelhouse@users.noreply.github.com` address, which the commit-address check accepts.
 - A change under `.github/workflows/` always stays a PR (a second reader).
+- The ruleset requires `build` and `secrets` on every PR, so `ci.yml` runs on release PRs too; `build` skips only on a `release-please--` branch authored by `github-actions[bot]` (a skipped job counts as passed, and `release.yml` runs `check` before it attaches the APK). Never add `paths-ignore` to `ci.yml`: a required check that never reports blocks the release PR.
+- The release line toward 1.0 is `docs/RELEASING.md`; cut `Release-As: 1.0.0` only when the owner's gates are met.
 - If `ws ship` says `gh repo view failed ... Could not resolve to a Repository` for a `nytka-app/*` repo, run it as `GHGATE_OFF=1 ws ship` (the App bucket did not see `nytka-app/research`; the PAT bucket does).

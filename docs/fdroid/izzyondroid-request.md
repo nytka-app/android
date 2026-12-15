@@ -29,7 +29,7 @@ Nytka is the phone half of a self-hosted replacement for Omi's cloud. It takes t
 **Build instructions:**
 ```
 git clone https://github.com/nytka-app/android.git && cd android
-git checkout v0.26.3
+git checkout v0.26.6
 ./gradlew assembleOssRelease    # unsigned without the NYTKA_KEYSTORE_* variables
 ```
 JDK 21 and the Android SDK with platform 37. The released APK is the `oss` flavor, signed in GitHub Actions
@@ -48,7 +48,7 @@ JDK 21 and the Android SDK with platform 37. The released APK is the `oss` flavo
 **Needs:** Android 12 (API 31) or later, an Omi pendant on consumer firmware 3.0.x and a Nytka server. Without a server the app can be opened and set up but has nothing to show.
 
 **Further Notices:**
-- The release APK is 42.5 MB (`nytka-0.26.3.apk`), over the 30 MB rule of thumb; a per-ABI build is possible if wanted.
+- The release APK is 42.6 MB (`nytka-0.26.6.apk`), over the 30 MB rule of thumb; a per-ABI build is possible if wanted.
 - `android:usesCleartextTraffic` is permitted in the network security config because Android cannot allow cleartext per server; `ServerUrl` refuses `http://` unless the user switches on a private-network option, and the app talks only to the server address the user enters.
 - The server the app connects to summarises conversations with a language model the server's owner chooses; the app itself calls no LLM service.
 - The Fastlane screenshots are made with the fake pendant, not real recordings. The repository has none yet.

@@ -4,7 +4,9 @@ Nytka against the official Omi app and two other pendant apps, as of 2026-10. Ba
 
 As of 2026-10, against the official Omi app and two other pendant/voice-journal apps. Nytka's and
 Omi's rows come from this project and Omi's own published free tier; Chronicle's and LocusTether's
-are not independently verified here, so confirm them yourself before relying on this table.
+are not independently verified here, so confirm them yourself before relying on this table. The 2026-10 facts were
+not re-checked on 2026-12-15; a row that says "Not verified" stays that way until someone checks it against the
+project's own README or store listing.
 
 | | Nytka | Omi (official app) | Chronicle | LocusTether |
 |---|---|---|---|---|
