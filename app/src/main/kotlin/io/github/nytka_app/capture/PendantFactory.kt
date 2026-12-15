@@ -9,6 +9,7 @@ import io.github.nytka_app.pendant.LimitlessPendant
 import io.github.nytka_app.pendant.OmiPendant
 import io.github.nytka_app.pendant.Pendant
 import io.github.nytka_app.pendant.PendantLogger
+import io.github.nytka_app.pendant.ProfilePendant
 import io.github.nytka_app.pendant.RecorderModel
 import kotlinx.coroutines.CoroutineScope
 import javax.inject.Inject
@@ -31,10 +32,14 @@ class PendantFactory
                     scope,
                 )
             } else {
-                when (model) {
-                    RecorderModel.Omi ->
+                val profile = model.profile
+                when {
+                    model == RecorderModel.Omi ->
                         OmiPendant(context, scope, logger = PendantLogger(log::log), highPriority = highPriority)
-                    RecorderModel.Limitless -> LimitlessPendant(context, scope, logger = PendantLogger(log::log))
+                    model == RecorderModel.Limitless ->
+                        LimitlessPendant(context, scope, logger = PendantLogger(log::log))
+                    profile != null -> ProfilePendant(context, scope, profile, logger = PendantLogger(log::log))
+                    else -> OmiPendant(context, scope, logger = PendantLogger(log::log), highPriority = highPriority)
                 }
             }
 

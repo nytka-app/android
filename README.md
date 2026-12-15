@@ -106,9 +106,11 @@ Not here: iOS, raw audio export, firmware updates (the official Omi app does tho
 |---|---|---|---|---|---|---|---|
 | Omi pendant (firmware 3.0.x) | **Yes** | **Supported** | yes | yes, from firmware 3.0.20 | double tap | single tap | LED, microphone gain |
 | Limitless Pendant | **No**, only against a stand-in | Pairable, still **not verified on real hardware** | yes | yes, copied from its flash and freed only after the server accepted it | double press | not available | LED |
-| Plaud NotePin, Fieldy, Friend, Bee | No | Not supported, no driver | | | | | |
+| OmiGlass, Fieldy, Plaud NotePin | **No** | Pairable, not verified on real hardware ([profiles](docs/reference/recorder-profiles.md)) | yes | no: lost while the phone is away | not available | not available | none |
+| Friend, Bee | No | Not supported, no driver | | | | | |
 
-Any other recorder has no driver. A recorder that cannot hand over stored audio loses what is said while the phone is
+OmiGlass, Fieldy and the Plaud NotePin are definition files read by one generic driver
+([source commits and dates](docs/devices.md#recorder-profiles)); you can import one for another live-only recorder. Any other recorder has no driver. A recorder that cannot hand over stored audio loses what is said while the phone is
 away. Pairing, what to uninstall first and what each model can do: [Recorders](docs/devices.md).
 
 **Limitless is unproven.** Its driver is written from the source of `BasedHardware/omi` (commit `afad3b7`, MIT) and
@@ -159,7 +161,7 @@ certificate, which stays the same from release to release; Android refuses an up
 
 ## How it works
 
-The app has three modules. `:pendant` holds one driver per recorder model (Omi and Limitless) behind one `Pendant`
+The app has three modules. `:pendant` holds one driver per recorder model (Omi and Limitless, plus one generic driver for recorder profiles) behind one `Pendant`
 interface with its `Capabilities`, and reassembles the Opus audio frames; `:core` holds the queue (a Room database),
 the upload format shared with the server, and the server clients; `:app` is the Compose UI and the background
 services. Four rules hold everywhere:

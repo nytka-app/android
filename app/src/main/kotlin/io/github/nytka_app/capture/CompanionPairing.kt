@@ -13,6 +13,7 @@ import android.content.IntentSender
 import android.os.Build
 import android.os.ParcelUuid
 import io.github.nytka_app.pendant.RecorderModel
+import java.util.regex.Pattern
 
 data class PairedPendant(
     val address: String,
@@ -30,15 +31,17 @@ class CompanionPairing(
     private val manager = context.getSystemService(CompanionDeviceManager::class.java)
     private val executor = context.mainExecutor
 
-    fun request(model: RecorderModel): AssociationRequest =
-        AssociationRequest
-            .Builder()
-            .addDeviceFilter(
-                BluetoothLeDeviceFilter
-                    .Builder()
-                    .setScanFilter(ScanFilter.Builder().setServiceUuid(ParcelUuid(model.serviceUuid)).build())
-                    .build(),
-            ).build()
+    fun request(model: RecorderModel): AssociationRequest {
+        val filter =
+            BluetoothLeDeviceFilter
+                .Builder()
+                .setScanFilter(ScanFilter.Builder().setServiceUuid(ParcelUuid(model.serviceUuid)).build())
+        // A model that shares its service with another (OmiGlass advertises Omi's) is told apart by its name.
+        model.namePattern?.let {
+            filter.setNamePattern(Pattern.compile(Pattern.quote(it), Pattern.CASE_INSENSITIVE))
+        }
+        return AssociationRequest.Builder().addDeviceFilter(filter.build()).build()
+    }
 
     /** Opens the chooser through [onChooser] (launch it with an IntentSenderRequest). */
     fun associate(

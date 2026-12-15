@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "omi-glass",
+  "name": "OmiGlass",
+  "source": "BasedHardware/omi at b247bd490ce1e7fb3bc878feeea9c145bc63c1e9, omiglass.dart and the OmiGlass firmware, per-file commit 91d73e5a",
+  "sourceDate": "2026-07-01",
+  "verifiedOnHardware": false,
+  "discovery": {
+    "serviceUuid": "19b10000-e8f2-537e-4f6c-d104768a1214",
+    "namePattern": "OMI Glass"
+  },
+  "audio": {
+    "characteristic": "19b10001-e8f2-537e-4f6c-d104768a1214",
+    "codec": { "id": 21, "characteristic": "19b10002-e8f2-537e-4f6c-d104768a1214" },
+    "frames": { "kind": "fragmented", "counterBytes": 2, "fragmentBytes": 1, "endian": "little" },
+    "join": "none"
+  },
+  "battery": { "characteristic": "00002a19-0000-1000-8000-00805f9b34fb" },
+  "storage": "none"
+}

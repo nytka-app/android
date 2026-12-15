@@ -3,9 +3,11 @@
 Which wearable recorders Nytka for Android works with, what each can do, and what you do to use it. Back to the
 [README](../README.md). The plan behind this page is [the multi-device spec](specs/multi-device.md).
 
-Today one recorder is supported and verified on real hardware: the Omi pendant. A second, the Limitless Pendant, has a driver that has **not
-been verified on real hardware**: it ran only against a stand-in (`FakeLimitless`). The pairing screen offers it as a
-choice, so a first tester can try it. Nothing here claims it works.
+Today one recorder is supported: the Omi pendant. Five more are pairable and **not verified on real hardware**: the
+Limitless Pendant (a code driver, run only against `FakeLimitless`), and OmiGlass, Fieldy and the Plaud NotePin, which
+are [recorder profiles](reference/recorder-profiles.md): definition files a generic driver reads. The pairing screen
+offers each as a choice, so a first tester can try it, and says where its protocol came from. Nothing here claims
+they work.
 
 ## At a glance
 
@@ -13,7 +15,10 @@ choice, so a first tester can try it. Nothing here claims it works.
 |---|---|---|---|---|---|---|---|
 | Omi pendant (consumer, "Omi CV 1") | **Supported** | Yes, from firmware 3.0.20 | Single tap, double tap, release | Yes | Yes | LED brightness and mic gain | Yes |
 | Limitless Pendant | **Pairable, still not verified on real hardware.** Driver written; a choice on the pairing screen | Yes, from its flash; freed only past what the server accepted | Double press only | Not known | Not known | LED only | No |
-| Plaud NotePin, Fieldy, Friend, Bee | Not supported, no driver | | | | | | |
+| OmiGlass | **Pairable, not verified on real hardware.** A profile (`omi-glass`) | No: lost while the phone is away | Not read | No | No | None | No |
+| Fieldy | **Pairable, not verified on real hardware.** A profile (`fieldy`) | No: lost while the phone is away | Not read | No | No | None | No |
+| Plaud NotePin | **Pairable, not verified on real hardware.** A profile (`plaud-notepin`) plus a small bundled session | No: lost while the phone is away | Not read | No | No | None | No |
+| Friend, Bee | Not supported, no driver | | | | | | |
 
 The Omi row is the `Capabilities` of `OmiDriver` (`pendant/.../OmiDriver.kt`). The Limitless row is the
 `Capabilities` of `LimitlessDriver`, read from Omi's reverse-engineered connector ([spec](specs/multi-device.md#the-recorders))
@@ -71,11 +76,61 @@ Nytka then says "Not verified on real hardware"; Omi stays selected until you ch
 it in the list that opens. The steps to retire the Limitless app go here when the driver has run for a day on a
 pendant. Known gaps are listed in the [README](../README.md#recorders).
 
+## Recorder profiles
+
+A recorder that only streams live audio and needs no storage protocol is a definition file, not a driver. A generic
+driver (`ProfilePendant`) reads the profile: which service to look for, which characteristic carries audio, how a
+notification is cut into Opus frames, and which characteristics report the battery and the button. The format, with
+examples and the exact refusal sentences, is in [Recorder profiles](reference/recorder-profiles.md). Every profile
+carries its source, the day that source was read and whether anyone ran it on the real recorder; the chooser shows all
+three once you pick it.
+
+| Profile | Recorder | Kind | Source | Read on | Verified | Frames |
+|---|---|---|---|---|---|---|
+| `omi` | Omi | Documents the code driver `OmiPendant`; not offered twice | `BasedHardware/omi` at `b247bd49` (`omi.dart`), firmware `2e34261` (`transport.c`) | 2026-12-15 | yes | Counter and fragment header, 20 ms |
+| `omi-glass` | OmiGlass | Data only; Omi's service, told apart by the name "OMI Glass" | `BasedHardware/omi` at `b247bd49`, per-file commit `91d73e5a` (`omiglass.dart`) | 2026-07-01 | no | Same as Omi |
+| `fieldy` | Fieldy | Data only | `BasedHardware/omi` at `b247bd49`, per-file commit `290db6c9` (`fieldy.dart`) | 2026-08-20 | no | 40-byte fixed frames, 20 ms |
+| `plaud-notepin` | Plaud NotePin | Data, plus the bundled `PlaudSession` code | `BasedHardware/omi` at `b247bd49`, per-file commit `af9dab9a` (`plaud.dart`) | 2026-12-14 | no | 80-byte fixed frames, 10 ms pairs joined to 20 ms |
+
+`b247bd49` is the commit of `BasedHardware/omi` read on 2026-12-15; the per-file commit is the last one that touched
+that recorder's file. Omi and Limitless are code drivers because they carry stored audio and a settings service, which
+a definition cannot express.
+
+### What is data and what is code
+
+| Part | Where |
+|---|---|
+| Service, audio, battery and button characteristics, codec id, header layout, frame length, the 10 ms join, button codes | Data, in the profile |
+| Fieldy and OmiGlass in full | Data only; nothing to review but the JSON |
+| Plaud's setup (stop, start, start the live stream; stop on disconnect) | Code: `PlaudSession`, bundled, reachable only from the profile named `plaud-notepin`. An imported profile cannot name it |
+| Omi and Limitless, their storage and settings | Code drivers |
+
+A profile never runs code. The generic driver writes only the switch that turns notifications on. `PlaudSession` can
+send five commands (battery, start and stop recording, start and stop the live stream) and refuses any other number
+before a byte is written; none of them erases audio, and no driver in this app does.
+
+### While the phone is away
+
+Fieldy, OmiGlass and the Plaud NotePin have no stored-audio reader here. Whatever they record while the phone is out of
+range is **lost to Nytka**: it is not copied, and the app never frees it. The Plaud keeps recording on the device
+itself; that audio stays there for the maker's own app. A muted recorder without an audio switch keeps streaming, and
+the driver drops its frames until you unmute. Fieldy audio arrives in whole 40-byte frames; a notification that ends
+inside a frame loses those bytes (counted as dropped frames in the link statistics), where the source would emit them
+if they began with the Opus marker.
+
+What you do to pair one: pick it above **Pair pendant**, turn the recorder on and pick it in the list that opens.
+
+### Importing a profile
+
+On the Device screen, before a recorder is paired, **Import a recorder profile** reads a JSON file you choose. A profile
+that is malformed is refused with one sentence that names the field, and nothing is stored. Imported profiles are
+data only; `session`, `commands` and `driver` are refused. Profiles are kept in the app's private storage.
+
 ## Recorders without a driver
 
-Plaud NotePin, Fieldy, Friend and Bee are in the [spec's survey](specs/multi-device.md#the-recorders) only.
-None has a driver. The ones that would be live-only (Plaud, Fieldy, Friend) cannot hand over audio the phone missed, so
-with them **audio said while the phone is away is lost**. Bee is dropped while its audio is encrypted.
+Friend and Bee are in the [spec's survey](specs/multi-device.md#the-recorders) only. Neither has a driver or a profile.
+Bee stays out: its audio is encrypted. Friend would be live-only, so with it **audio said while the phone is away is
+lost**.
 
 ## How the app tells recorders apart
 
@@ -83,7 +138,7 @@ The app reads what a recorder can do from its `Capabilities`; outside its driver
 
 | Part | What it is |
 |---|---|
-| `RecorderModel` (`:pendant`) | The kinds of recorder Nytka can pair with: id, name, service UUID, the source its protocol was read from, and its `Capabilities`. `Omi` and `Limitless` exist. A missing or unknown id reads as Omi, so installs from before models keep working. |
+| `RecorderModel` (`:pendant`) | The kinds of recorder Nytka can pair with: id, name, service UUID, the source its protocol was read from, and its `Capabilities`. `Omi` and `Limitless` are code drivers; the others are made from [profiles](#recorder-profiles) (`profile` holds the definition, `verifiedOnHardware` and `sourceDate` what the chooser shows). A missing or unknown id reads as Omi, so installs from before models keep working. |
 | `Settings.pendantModel` | The paired recorder's `RecorderModel.id`, stored next to the address. Pairing filters the system chooser on the model's service UUID only; the app never guesses the model from an advertisement. |
 | `Pendant` | One driver per model. It exposes `model` and `capabilities` besides the connection, battery, link statistics, `frames`, `buttons`, `storage`, `settings`, `connect`, `setAudio` and `buzz`. |
 | `Capabilities` | `storage` (`None`, or `Custody`: read, then free up to a position), `buttons` (events it can send), `haptic`, `audioSwitch`, `settings` (LED, gain), `firmware` (release stream, or null for no notice) and `codec` (the chunk codec its frames are in). The app reads `haptic`, `audioSwitch`, `firmware` and `codec` today; `storage`, `buttons` and `settings` are declared and not wired yet. |
@@ -96,7 +151,7 @@ Device screen says the recorder still hears. A recorder without haptic gets no b
 
 ## Adding a recorder
 
-A recorder is one `RecorderModel` entry, one driver and its fakes, and a section on this page. Take its facts
+A live-only recorder is a profile file and a row in the profile table above, with no code. One that needs a conversation or stored audio is one `RecorderModel` entry, one driver and its fakes, and a section on this page. Take its facts
 (UUIDs, packet layout, button codes, storage commands) from a pinned commit of the source it was read from and name
 the file; a port of MIT code keeps its notice. Document it here as **in progress** until its driver has run on a
 real recorder.
