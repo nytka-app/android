@@ -39,9 +39,9 @@ import io.github.nytka_app.firmware.FirmwareNotice
 import io.github.nytka_app.pendant.PendantConnection
 import io.github.nytka_app.pendant.RecorderModel
 import io.github.nytka_app.ui.BatteryMeter
+import io.github.nytka_app.ui.ImportProfileButton
 import io.github.nytka_app.ui.LocalNetworkHint
 import io.github.nytka_app.ui.LocalNetworkPrompt
-import io.github.nytka_app.ui.ImportProfileButton
 import io.github.nytka_app.ui.PairButton
 import io.github.nytka_app.ui.RecorderChoice
 import io.github.nytka_app.ui.SettingsBlock

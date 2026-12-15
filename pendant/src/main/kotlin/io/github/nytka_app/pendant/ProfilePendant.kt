@@ -411,6 +411,7 @@ class ProfilePendant(
         if (busy.lateCallback(kind)) info("late $kind callback, the client takes requests again")
     }
 
+    // agent-checks: allow suppress-warning -- the pre-Android-13 GATT calls are the only ones below API 33
     @Suppress("DEPRECATION")
     private fun write(
         current: BluetoothGatt,
@@ -425,6 +426,7 @@ class ProfilePendant(
             current.writeCharacteristic(characteristic)
         }
 
+    // agent-checks: allow suppress-warning -- the pre-Android-13 GATT calls are the only ones below API 33
     @Suppress("DEPRECATION")
     private fun write(
         current: BluetoothGatt,
@@ -503,6 +505,7 @@ class ProfilePendant(
             ) = finish(OperationKind.Read, characteristic.uuid, value.takeIf { status == BluetoothGatt.GATT_SUCCESS })
 
             @Deprecated("Called before Android 13 only")
+            // agent-checks: allow suppress-warning -- the pre-Android-13 GATT calls are the only ones below API 33
             @Suppress("DEPRECATION")
             override fun onCharacteristicRead(
                 current: BluetoothGatt,
@@ -542,6 +545,7 @@ class ProfilePendant(
             ) = onNotification(characteristic.uuid, value)
 
             @Deprecated("Called before Android 13 only")
+            // agent-checks: allow suppress-warning -- the pre-Android-13 GATT calls are the only ones below API 33
             @Suppress("DEPRECATION")
             override fun onCharacteristicChanged(
                 current: BluetoothGatt,

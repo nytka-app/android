@@ -5,7 +5,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 
 /**
- * The profiles shipped inside the app (`recorders/*.json` in this module's resources, listed in
+ * The profiles shipped inside the app (the JSON files in `recorders/` in this module's resources, listed in
  * `recorders/index.json`). Only these may name a `session`, a `driver` or a `commands` characteristic: the app's own
  * reviewed code is what those names select.
  */
