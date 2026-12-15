@@ -58,7 +58,8 @@ class RecorderModel(
 
         /** The models made from the bundled profiles; `omi.json` documents the Omi driver and is not a model. */
         private val bundled: List<RecorderModel> by lazy {
-            BundledProfiles.load()
+            BundledProfiles
+                .load()
                 .profiles
                 .filter { it.driver == null }
                 .map(::fromProfile)
