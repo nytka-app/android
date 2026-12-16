@@ -11,7 +11,7 @@
 > An Android app for wearable AI recorders (the Omi pendant today) that sends their audio to your own Nytka server instead of the maker's cloud, and shows what the server makes of it.
 
 <!-- readme:status:start -->
-**Active, pre-1.0.** Latest release [v0.26.6](https://github.com/nytka-app/android/releases/latest) (2026-12-15). Supported
+**Active, pre-1.0.** Latest release [v0.26.7](https://github.com/nytka-app/android/releases/latest) (2026-12-15). Supported
 recorder: the Omi pendant; the Limitless Pendant is pairable and not verified on real hardware
 ([table](#recorders)).
 <!-- readme:status:end -->
@@ -189,7 +189,7 @@ TalkBack, and the other screens (Over time and the rest) are not covered yet. Wh
 |---|---|---|
 | Unit tests | 1,617 `@Test` methods | `grep -rho '@Test' --include='*.kt'` over the `src/test` folders of `core`, `pendant` and `app`, commit `125c222` |
 | App code | 42,790 lines of Kotlin | `src/main`, `src/oss` and `src/play` of all modules, same commit |
-| Releases | 35 tags, from v0.1.0 on 2026-09-29 to v0.26.6 | `git tag`, [Releases](https://github.com/nytka-app/android/releases) |
+| Releases | 36 tags, from v0.1.0 on 2026-09-29 to v0.26.7 | `git tag`, [Releases](https://github.com/nytka-app/android/releases) |
 | Recorders verified on real hardware | 1 of 2 with a driver | [table](#recorders) |
 
 ## Docs
