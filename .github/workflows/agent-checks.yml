@@ -12,4 +12,4 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: Egoushka/agent-checks@v0.1.6
+      - uses: Egoushka/agent-checks@v1.0.0
