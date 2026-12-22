@@ -34,6 +34,17 @@ Builds:
       - update-java-alternatives -a
     gradle:
       - oss
+  - versionName: 0.26.7
+    versionCode: 2607
+    # The full hash of the v0.26.7 tag (git rev-parse 'v0.26.7^{commit}'); the reference asks for a hash, not a tag.
+    commit: 51249085f7bc1da2b32c0e8c548bcfc50c53e1e6
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-21-jdk-headless
+      - update-java-alternatives -a
+    gradle:
+      - oss
 
 # Reproducible build: with Binaries set, F-Droid builds the unsigned oss release, compares it with the
 # APK that GitHub Releases holds (signed by the project's key) and, if they match, publishes the
@@ -49,5 +60,5 @@ Builds:
 # entry per release by hand and keep AutoUpdateMode off.
 AutoUpdateMode: None
 UpdateCheckMode: Tags ^v[0-9.]+$
-CurrentVersion: 0.26.6
-CurrentVersionCode: 2606
+CurrentVersion: 0.26.7
+CurrentVersionCode: 2607
