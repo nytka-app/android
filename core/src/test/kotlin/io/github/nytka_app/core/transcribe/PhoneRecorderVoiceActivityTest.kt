@@ -6,8 +6,7 @@ import org.junit.Test
 
 class PhoneRecorderVoiceActivityTest {
     /** [pattern]: one character per 20 ms buffer, `s` speech (loud), `.` silence (zero amplitude). */
-    private fun frames(pattern: String) =
-        pattern.map { c -> FloatArray(320) { if (c == 's') 0.5f else 0f } }
+    private fun frames(pattern: String) = pattern.map { c -> FloatArray(320) { if (c == 's') 0.5f else 0f } }
 
     @Test
     fun `silence alone makes no span`() {
